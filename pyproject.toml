@@ -1,0 +1,10 @@
+[project]
+name = "cvss-vagt"
+version = "1.0.0"
+description = "Hourly CVSS monitor for Microsoft, Citrix, Fortinet and Zyxel"
+requires-python = ">=3.11"
+dependencies = ["requests==2.32.5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

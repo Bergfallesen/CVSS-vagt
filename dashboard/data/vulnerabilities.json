@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "initialized": false,
+  "updated_at": null,
+  "last_successful_fetch": null,
+  "min_cvss": 7.0,
+  "vendors": ["Microsoft", "Citrix", "Fortinet", "Zyxel"],
+  "vulnerabilities": [],
+  "pending_notifications": []
+}

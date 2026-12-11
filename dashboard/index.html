@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CVSS-vagt</title>
+  <style>
+    :root {
+      --bg: #07111f; --panel: #0e1b2d; --panel2: #12233a; --line: #263b57;
+      --text: #edf5ff; --muted: #9eb0c8; --accent: #5fd1ff; --critical: #ff5d73;
+      --high: #ffaf45; --medium: #ffd166; --ok: #64d98b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--text); background:
+      radial-gradient(circle at 10% 0%, #153457 0, transparent 34rem), var(--bg);
+      font: 15px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; }
+    a { color: var(--accent); }
+    .shell { width: min(1400px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 60px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 28px; }
+    .eyebrow { color: var(--accent); font-weight: 750; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
+    h1 { margin: 3px 0 5px; font-size: clamp(30px, 5vw, 52px); line-height: 1; letter-spacing: -.04em; }
+    .subtitle, #updated { color: var(--muted); }
+    .status { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: #0b1828cc; white-space: nowrap; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 14px var(--ok); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stat { background: linear-gradient(145deg, #12243a, #0b1727); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .stat b { display: block; font-size: 30px; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); }
+    .toolbar { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 10px; padding: 14px; background: #0c192aee; border: 1px solid var(--line); border-radius: 16px 16px 0 0; }
+    input, select { width: 100%; color: var(--text); background: #081523; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; outline: none; }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #5fd1ff1c; }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 16px 16px; background: #0b1727d9; }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    th { position: sticky; top: 0; z-index: 1; color: var(--muted); background: #102035; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    th, td { padding: 14px 15px; border-bottom: 1px solid #20334d; vertical-align: top; }
+    tr:hover td { background: #14263b; }
+    .cve { font-weight: 800; white-space: nowrap; }
+    .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+    .CRITICAL { color: #ffdce2; background: #6b1f30; }
+    .HIGH { color: #ffe4bf; background: #67421b; }
+    .MEDIUM { color: #fff1bb; background: #655415; }
+    .vendor { display: inline-block; margin: 0 4px 4px 0; color: #c7eaff; background: #153753; border: 1px solid #245777; border-radius: 7px; padding: 2px 7px; font-size: 12px; }
+    .description { max-width: 570px; color: #d3dfed; }
+    .date { white-space: nowrap; color: var(--muted); }
+    .empty, .error { padding: 50px 20px; text-align: center; color: var(--muted); }
+    .error { color: #ffb2bd; }
+    footer { color: var(--muted); margin-top: 20px; font-size: 13px; }
+    @media (max-width: 850px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar input { grid-column: 1 / -1; }
+    }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } .toolbar { grid-template-columns: 1fr; } .toolbar input { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">Sårbarhedsovervågning</div>
+        <h1>CVSS-vagt</h1>
+        <div class="subtitle">Microsoft · Citrix · Fortinet · Zyxel</div>
+      </div>
+      <div>
+        <div class="status"><span class="dot"></span><span>Kontrolleres hver time</span></div>
+        <div id="updated" style="margin-top:8px;text-align:right">Indlæser data…</div>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Nøgletal">
+      <div class="stat"><b id="total">–</b><span>Fund i historikken</span></div>
+      <div class="stat"><b id="critical">–</b><span>Kritiske</span></div>
+      <div class="stat"><b id="high">–</b><span>Høje</span></div>
+      <div class="stat"><b id="recent">–</b><span>Publiceret seneste 30 dage</span></div>
+    </section>
+
+    <section aria-label="Sårbarheder">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Søg i CVE, producent eller beskrivelse…" aria-label="Søg">
+        <select id="vendor" aria-label="Producent"><option value="">Alle producenter</option></select>
+        <select id="severity" aria-label="Alvorlighed">
+          <option value="">Alle alvorligheder</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option>
+        </select>
+        <select id="sort" aria-label="Sortering">
+          <option value="modified">Senest ændret</option><option value="score">Højeste CVSS</option><option value="published">Senest publiceret</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CVE</th><th>Producent</th><th>CVSS</th><th>Beskrivelse</th><th>Publiceret</th><th>Ændret</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="6" class="empty">Indlæser…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Datakilde: NIST National Vulnerability Database. Verificér altid oplysningerne i producentens advisory før patching eller mitigering.</footer>
+  </main>
+
+  <script>
+    const state = { all: [], vendors: [], minCvss: 7 };
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? '').replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
+    const safeUrl = value => { try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) ? u.href : '#'; } catch { return '#'; } };
+    const fmtDate = value => value ? new Intl.DateTimeFormat('da-DK', { dateStyle: 'medium', timeZone: 'Europe/Copenhagen' }).format(new Date(value)) : '–';
+    const fmtDateTime = value => value ? new Intl.DateTimeFormat('da-DK', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Copenhagen' }).format(new Date(value)) : 'aldrig';
+
+    function updateStats() {
+      $('total').textContent = state.all.length;
+      $('critical').textContent = state.all.filter(v => v.severity === 'CRITICAL').length;
+      $('high').textContent = state.all.filter(v => v.severity === 'HIGH').length;
+      const cutoff = Date.now() - 30 * 86400000;
+      $('recent').textContent = state.all.filter(v => v.published && new Date(v.published).getTime() >= cutoff).length;
+    }
+
+    function render() {
+      const term = $('search').value.trim().toLowerCase();
+      const vendor = $('vendor').value;
+      const severity = $('severity').value;
+      const sort = $('sort').value;
+      const rows = state.all.filter(v => {
+        const haystack = [v.id, ...(v.vendors || []), v.description, v.vector].join(' ').toLowerCase();
+        return (!term || haystack.includes(term)) && (!vendor || (v.vendors || []).includes(vendor)) && (!severity || v.severity === severity);
+      });
+      rows.sort((a, b) => {
+        if (sort === 'score') return (b.score || 0) - (a.score || 0) || String(b.last_modified || '').localeCompare(String(a.last_modified || ''));
+        if (sort === 'published') return String(b.published || '').localeCompare(String(a.published || ''));
+        return String(b.last_modified || '').localeCompare(String(a.last_modified || ''));
+      });
+      $('rows').innerHTML = rows.length ? rows.map(v => `
+        <tr>
+          <td><a class="cve" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">${esc(v.id)}</a><br><small>${esc(v.cvss_version ? 'CVSS ' + v.cvss_version : '')}</small></td>
+          <td>${(v.vendors || []).map(x => `<span class="vendor">${esc(x)}</span>`).join('')}</td>
+          <td><span class="badge ${esc(v.severity)}">${Number(v.score).toFixed(1)} ${esc(v.severity)}</span><br><small title="${esc(v.vector)}">${esc(v.vector || '')}</small></td>
+          <td class="description">${esc(v.description || 'Ingen beskrivelse')}</td>
+          <td class="date">${esc(fmtDate(v.published))}</td>
+          <td class="date">${esc(fmtDate(v.last_modified))}</td>
+        </tr>`).join('') : '<tr><td colspan="6" class="empty">Ingen fund matcher filtrene.</td></tr>';
+    }
+
+    async function load() {
+      try {
+        const response = await fetch(`data/vulnerabilities.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        state.all = Array.isArray(data.vulnerabilities) ? data.vulnerabilities : [];
+        state.vendors = Array.isArray(data.vendors) ? data.vendors : [];
+        state.minCvss = data.min_cvss || 7;
+        $('vendor').innerHTML = '<option value="">Alle producenter</option>' + state.vendors.map(v => `<option>${esc(v)}</option>`).join('');
+        $('updated').textContent = `Senest opdateret: ${fmtDateTime(data.updated_at)} · Grænse: CVSS ${Number(state.minCvss).toFixed(1)}+`;
+        updateStats(); render();
+      } catch (error) {
+        $('updated').textContent = 'Data kunne ikke indlæses';
+        $('rows').innerHTML = `<tr><td colspan="6" class="error">Dashboarddata kunne ikke indlæses: ${esc(error.message)}</td></tr>`;
+      }
+    }
+    ['search', 'vendor', 'severity', 'sort'].forEach(id => $(id).addEventListener(id === 'search' ? 'input' : 'change', render));
+    load();
+  </script>
+</body>
+</html>

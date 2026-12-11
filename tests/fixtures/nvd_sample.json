@@ -1,0 +1,67 @@
+{
+  "resultsPerPage": 5,
+  "startIndex": 0,
+  "totalResults": 5,
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2026-10001",
+        "vulnStatus": "Analyzed",
+        "published": "2026-12-10T10:00:00.000Z",
+        "lastModified": "2026-12-10T11:00:00.000Z",
+        "descriptions": [{"lang": "en", "value": "Microsoft Windows remote code execution vulnerability."}],
+        "metrics": {"cvssMetricV31": [{"source": "nvd@nist.gov", "cvssData": {"version": "3.1", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "baseScore": 9.8, "baseSeverity": "CRITICAL"}}]},
+        "configurations": [{"nodes": [{"cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:o:microsoft:windows:*:*:*:*:*:*:*:*"}]}]}],
+        "references": [{"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-10001"}]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-10002",
+        "vulnStatus": "Analyzed",
+        "published": "2026-12-10T10:00:00.000Z",
+        "lastModified": "2026-12-10T11:00:00.000Z",
+        "descriptions": [{"lang": "en", "value": "A vulnerability affects Citrix NetScaler."}],
+        "metrics": {"cvssMetricV31": [{"source": "security@cloud.com", "cvssData": {"version": "3.1", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H", "baseScore": 8.8, "baseSeverity": "HIGH"}}]},
+        "configurations": [{"nodes": [{"cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:cloud_software_group:netscaler:*:*:*:*:*:*:*:*"}]}]}],
+        "references": [{"url": "https://support.citrix.com/article/CTX000002"}]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-10003",
+        "vulnStatus": "Awaiting Analysis",
+        "published": "2026-12-10T10:00:00.000Z",
+        "lastModified": "2026-12-10T11:00:00.000Z",
+        "descriptions": [{"lang": "en", "value": "An authentication weakness affects a network appliance."}],
+        "metrics": {"cvssMetricV40": [{"source": "psirt@fortinet.com", "cvssData": {"version": "4.0", "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N", "baseScore": 7.2, "baseSeverity": "HIGH"}}]},
+        "configurations": [],
+        "references": [{"url": "https://www.fortiguard.com/psirt/FG-IR-26-001"}]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-10004",
+        "vulnStatus": "Analyzed",
+        "published": "2026-12-10T10:00:00.000Z",
+        "lastModified": "2026-12-10T11:00:00.000Z",
+        "descriptions": [{"lang": "en", "value": "Zyxel device vulnerability below the selected threshold."}],
+        "metrics": {"cvssMetricV31": [{"source": "nvd@nist.gov", "cvssData": {"version": "3.1", "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:L/A:N", "baseScore": 6.5, "baseSeverity": "MEDIUM"}}]},
+        "configurations": [{"nodes": [{"cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:o:zyxel:firmware:*:*:*:*:*:*:*:*"}]}]}],
+        "references": [{"url": "https://www.zyxel.com/global/en/support/security-advisories/example"}]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-10005",
+        "vulnStatus": "Analyzed",
+        "published": "2026-12-10T10:00:00.000Z",
+        "lastModified": "2026-12-10T11:00:00.000Z",
+        "descriptions": [{"lang": "en", "value": "Unrelated vendor critical vulnerability."}],
+        "metrics": {"cvssMetricV31": [{"source": "nvd@nist.gov", "cvssData": {"version": "3.1", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H", "baseScore": 10.0, "baseSeverity": "CRITICAL"}}]},
+        "configurations": [{"nodes": [{"cpeMatch": [{"vulnerable": true, "criteria": "cpe:2.3:a:other_vendor:product:*:*:*:*:*:*:*:*"}]}]}],
+        "references": [{"url": "https://example.org/security/CVE-2026-10005"}]
+      }
+    }
+  ]
+}
